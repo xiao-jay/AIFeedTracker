@@ -269,7 +269,7 @@ class BilibiliAuth:
             current_time = time.time()
 
             # 如果距离上次检查不到1小时，跳过
-            if current_time - last_check < 3600:
+            if current_time - last_check < 600:
                 self.logger.debug("Cookie最近已检查，跳过")
                 return current_cookie
 

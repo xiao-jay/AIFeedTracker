@@ -368,7 +368,7 @@ class MonitorService:
             creator: 创作者信息
         """
         # 获取最近20个动态
-        data = await self.fetch_user_space_dynamics(session, creator.uid, 20)
+        data = await self.fetch_user_space_dynamics(session, creator.uid, 5)
 
         # 调试：打印API响应
         self.logger.debug(
@@ -378,7 +378,7 @@ class MonitorService:
         items = data.get("data", {}).get("items", [])
         if not items:
             # 检查是否有错误信息
-            if data.get("code") != 0:
+            if data.get("code") != 0 and data.get("code") != 352 :
                 error_msg = f"API返回错误: code={data.get('code')}, message={data.get('message')}"
                 self.logger.warning(f"{creator.name} ({creator.uid}) - {error_msg}")
                 # 发送API错误通知

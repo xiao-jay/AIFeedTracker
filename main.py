@@ -13,7 +13,7 @@ from pathlib import Path
 project_root = Path(__file__).parent
 sys.path.insert(0, str(project_root))
 
-from config import get_config_status
+from config import get_config_status,build_bilibili_cookie
 
 # 导入核心模块
 from core import configure_logging
@@ -81,8 +81,8 @@ class AIVideoBot:
             str: 总结内容，失败返回空字符串
         """
         try:
-            self.logger.info(f"开始总结视频: {video_url}")
-
+            self.logger.info(f"开始总结视频: {video_url},skip ")
+            return ""
             success, message, summary_links, summary_contents = (
                 await self.ai_service.summarize_videos([video_url])
             )
@@ -133,10 +133,9 @@ class AIVideoBot:
         """
         try:
             self.logger.info("启动动态监控...")
-
             # 创建监控服务
             monitor_service = MonitorService(
-                feishu_bot=self.feishu_bot, summarizer=self.ai_service
+                feishu_bot=self.feishu_bot, summarizer=self.ai_service,cookie=build_bilibili_cookie()
             )
 
             # 加载创作者列表

@@ -77,7 +77,7 @@ class AISummaryService:
         Returns:
             Tuple[bool, str, List[str], List[str]]: (是否成功, 结果消息, 总结链接列表, 总结内容列表)
         """
-        self.logger.info(f"开始总结 {len(video_urls)} 个视频")
+        self.logger.info(f"开始总结 {len(video_urls)} 个视频， skip")
 
         summary_links = []  # AI服务不生成链接，返回空列表
         summary_contents = []
