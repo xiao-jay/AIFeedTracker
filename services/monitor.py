@@ -384,11 +384,12 @@ class MonitorService:
                 # 发送API错误通知
                 if self.feishu_bot:
                     try:
-                        await self.feishu_bot.send_system_notification(
-                            self.feishu_bot.LEVEL_WARNING,
-                            "B站API请求失败",
-                            f"获取创作者动态失败\n\n**创作者:** {creator.name}\n**UID:** {creator.uid}\n**错误代码:** {data.get('code')}\n**错误信息:** {data.get('message')}",
-                        )
+                        # await self.feishu_bot.send_system_notification(
+                        #     self.feishu_bot.LEVEL_WARNING,
+                        #     "B站API请求失败",
+                        #     f"获取创作者动态失败\n\n**创作者:** {creator.name}\n**UID:** {creator.uid}\n**错误代码:** {data.get('code')}\n**错误信息:** {data.get('message')}",
+                        # )
+                        pass
                     except Exception:
                         pass
             else:
